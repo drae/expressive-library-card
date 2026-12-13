@@ -38,7 +38,7 @@
  */
 
 (() => {
-  const VERSION = "0.3.0";
+  const VERSION = "0.3.1";
   const DAY_MS = 86400000;
   const SLOW_MS = 5 * 60000;
   const FAST_MS = 30000;
@@ -543,7 +543,7 @@
     .ti { font-size: 14px; font-weight: 600; color: var(--primary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .su { font-size: 12px; font-weight: 500; color: ${SECONDARY}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
     .why { font-size: 12px; color: ${SECONDARY}; line-height: 1.45; margin-top: 4px; }
-    .tm { font-size: 11px; color: var(--secondary-text-color); font-variant-numeric: tabular-nums; }
+    .tm { font-size: 12px; color: var(--secondary-text-color); font-variant-numeric: tabular-nums; }
     .tx { min-width: 0; }
 
     /* the dashboard's small sensor tile (universal_button kind: sensor, size: small) */
@@ -571,7 +571,7 @@
     .ar .dsc ha-icon { --mdc-icon-size: 20px; }
     .ar .dsc.on { background: rgb(214, 140, 70); box-shadow: none; }
     .ar .rt { display: grid; justify-items: end; gap: 4px; }
-    .pill { font-size: 11px; font-weight: 600; border-radius: 12px; padding: 2px 8px; white-space: nowrap; display: inline-flex; gap: 4px; align-items: center; }
+    .pill { font-size: 12px; font-weight: 600; border-radius: 12px; padding: 2px 8px; white-space: nowrap; display: inline-flex; gap: 4px; align-items: center; }
     .pill svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
     .pill.have { background: color-mix(in srgb, #75985d 24%, var(--popupBG, #28282a)); color: #a9c895; }
     .pill.due { background: var(--gray100, rgba(127, 127, 127, 0.2)); color: ${SECONDARY}; }

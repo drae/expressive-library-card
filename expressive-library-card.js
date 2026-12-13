@@ -38,7 +38,7 @@
  */
 
 (() => {
-  const VERSION = "0.2.4";
+  const VERSION = "0.2.5";
   const DAY_MS = 86400000;
   const SLOW_MS = 5 * 60000;
   const FAST_MS = 30000;
@@ -565,9 +565,9 @@
           background: var(--popupBG, var(--secondary-background-color)); border-radius: 16px; padding: 8px 16px 8px 8px; min-height: 56px; }
     .ar img, .ar .noimg { width: 40px; height: 60px; border-radius: 8px; object-fit: cover; display: block; background: var(--gray100, rgba(127, 127, 127, 0.2)); }
     .ar .dsc { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
-               background: rgba(var(--highlight, 127, 127, 127, 0.1)); color: var(--primary-text-color); }
+               box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--primary-text-color) 7%, transparent); color: var(--primary-text-color); }
     .ar .dsc ha-icon { --mdc-icon-size: 20px; }
-    .ar .dsc.on { background: rgb(201, 126, 11); }
+    .ar .dsc.on { background: rgb(201, 126, 11); box-shadow: none; }
     .ar .rt { display: grid; justify-items: end; gap: 4px; }
     .pill { font-size: 11px; font-weight: 600; border-radius: 12px; padding: 2px 8px; white-space: nowrap; display: inline-flex; gap: 4px; align-items: center; }
     .pill svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }

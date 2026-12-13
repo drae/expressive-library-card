@@ -38,7 +38,7 @@
  */
 
 (() => {
-  const VERSION = "0.2.6";
+  const VERSION = "0.3.0";
   const DAY_MS = 86400000;
   const SLOW_MS = 5 * 60000;
   const FAST_MS = 30000;
@@ -527,6 +527,8 @@
     }
   }
 
+  // Secondary text (subtitles, day labels, notes): 70% of the text colour; the theme grey is kept for times and empty states.
+  const SECONDARY = "color-mix(in srgb, var(--primary-text-color) 70%, transparent)";
   const CSS = `
     /* flow-root stops the heading's -16px collapsing through the block, so it straddles the block's edge */
     :host { display: flow-root; }
@@ -534,13 +536,13 @@
     .heading { display: flex; align-items: center; gap: 8px; height: 32px; margin: -16px 0 6px; min-width: 0; }
     .heading .name { margin: 0; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .heading .hl { flex: 1; }
-    .heading .hsub { font-size: 12.5px; font-weight: 500; color: var(--secondary-text-color); white-space: nowrap; }
+    .heading .hsub { font-size: 12px; font-weight: 500; color: ${SECONDARY}; white-space: nowrap; }
     .heading .hsub.live { color: #e7a94a; }
     [hidden] { display: none !important; }
-    .msg { font-size: 12.5px; color: var(--secondary-text-color); padding: 8px 0; }
+    .msg { font-size: 12px; color: var(--secondary-text-color); padding: 8px 0; }
     .ti { font-size: 14px; font-weight: 600; color: var(--primary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .su { font-size: 12.5px; font-weight: 500; color: var(--secondary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-    .why { font-size: 12.5px; color: var(--secondary-text-color); line-height: 1.45; margin-top: 4px; }
+    .su { font-size: 12px; font-weight: 500; color: ${SECONDARY}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .why { font-size: 12px; color: ${SECONDARY}; line-height: 1.45; margin-top: 4px; }
     .tm { font-size: 11px; color: var(--secondary-text-color); font-variant-numeric: tabular-nums; }
     .tx { min-width: 0; }
 
@@ -548,7 +550,7 @@
     .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .ssm { background: var(--popupBG, var(--secondary-background-color)); border-radius: 32px; height: 64px; font-size: 14px; min-width: 0;
            display: grid; grid-template-columns: minmax(0, 1fr) 70px; grid-template-areas: "l i" "n i"; grid-template-rows: 1fr min-content; }
-    .ssm .l { grid-area: l; align-self: end; font-size: 1.3em; font-weight: 300; line-height: 1; padding-left: 24px; color: var(--primary-text-color); }
+    .ssm .l { grid-area: l; align-self: end; font-size: 18px; font-weight: 300; line-height: 1; padding-left: 24px; color: var(--primary-text-color); }
     .ssm .n { grid-area: n; align-self: start; font-size: 12px; font-weight: 600; opacity: 0.7; padding: 0 0 12px 24px;
               color: var(--primary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ssm .ic { grid-area: i; justify-self: end; align-self: start; margin: 8px; width: 48px; height: 48px; border-radius: 50%;
@@ -558,7 +560,7 @@
     .ssm.alert .ic ha-icon { opacity: 1; }
 
     .rows { display: grid; gap: 8px; }
-    .day { font-size: 12.5px; font-weight: 600; color: var(--secondary-text-color); padding: 8px 8px 0; display: flex; justify-content: space-between; }
+    .day { font-size: 12px; font-weight: 600; color: ${SECONDARY}; padding: 8px 8px 0; display: flex; justify-content: space-between; }
     .day:first-child { padding-top: 0; }
     .day span:last-child { font-weight: 500; }
     .ar { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 16px; align-items: center;
@@ -572,7 +574,7 @@
     .pill { font-size: 11px; font-weight: 600; border-radius: 12px; padding: 2px 8px; white-space: nowrap; display: inline-flex; gap: 4px; align-items: center; }
     .pill svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
     .pill.have { background: color-mix(in srgb, #75985d 24%, var(--popupBG, #28282a)); color: #a9c895; }
-    .pill.due { background: var(--gray100, rgba(127, 127, 127, 0.2)); color: var(--secondary-text-color); }
+    .pill.due { background: var(--gray100, rgba(127, 127, 127, 0.2)); color: ${SECONDARY}; }
     .pill.amb { background: color-mix(in srgb, rgb(201, 126, 11) 24%, var(--popupBG, #28282a)); color: #e7a94a; }
     .pill.err { background: color-mix(in srgb, #c0392b 28%, var(--popupBG, #28282a)); color: #f08a7e; }
     .bar { height: 4px; border-radius: 2px; background: var(--gray100, rgba(127, 127, 127, 0.2)); overflow: hidden; margin-top: 8px; }

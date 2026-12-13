@@ -38,7 +38,7 @@
  */
 
 (() => {
-  const VERSION = "0.2.3";
+  const VERSION = "0.2.4";
   const DAY_MS = 86400000;
   const SLOW_MS = 5 * 60000;
   const FAST_MS = 30000;
@@ -544,17 +544,17 @@
     .tm { font-size: 11px; color: var(--secondary-text-color); font-variant-numeric: tabular-nums; }
     .tx { min-width: 0; }
 
-    /* the sensor_small button-card template, as CPU busy / Mem used in Systems */
+    /* the dashboard's small sensor tile (universal_button kind: sensor, size: small) */
     .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .ssm { background: var(--popupBG, var(--secondary-background-color)); border-radius: 32px; height: 64px; font-size: 14px; min-width: 0;
            display: grid; grid-template-columns: minmax(0, 1fr) 70px; grid-template-areas: "l i" "n i"; grid-template-rows: 1fr min-content; }
     .ssm .l { grid-area: l; align-self: end; font-size: 1.3em; font-weight: 300; line-height: 1; padding-left: 24px; color: var(--primary-text-color); }
-    .ssm .n { grid-area: n; align-self: start; font-size: 12px; font-weight: 600; opacity: 0.6; padding: 0 0 12px 24px;
+    .ssm .n { grid-area: n; align-self: start; font-size: 12px; font-weight: 600; opacity: 0.7; padding: 0 0 12px 24px;
               color: var(--primary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .ssm .ic { grid-area: i; justify-self: end; align-self: start; margin: 6px; width: 52px; height: 52px; border-radius: 50%;
-               background: rgba(var(--highlight, 127, 127, 127, 0.1)); display: grid; place-items: center; color: var(--primary-text-color); }
+    .ssm .ic { grid-area: i; justify-self: end; align-self: start; margin: 8px; width: 48px; height: 48px; border-radius: 50%;
+               box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--primary-text-color) 7%, transparent); display: grid; place-items: center; color: var(--primary-text-color); }
     .ssm .ic ha-icon { --mdc-icon-size: 24px; opacity: 0.7; }
-    .ssm.alert .ic { background: rgb(201, 126, 11); }
+    .ssm.alert .ic { background: rgb(201, 126, 11); box-shadow: none; }
     .ssm.alert .ic ha-icon { opacity: 1; }
 
     .rows { display: grid; gap: 8px; }

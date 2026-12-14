@@ -55,3 +55,7 @@ Elements: `heading`, `name`, `sub`, `button`, `value`, `label`, `disc`, `row`, `
 ## Licence
 
 BSD-3-Clause. Copyright (c) 2026 Paul Owen.
+
+## Theme colour
+
+The "on" colour is `--expressive-on` (default rgb(214, 140, 70)); set `expressive-on` in the theme to change it.

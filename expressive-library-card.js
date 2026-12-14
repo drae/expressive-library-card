@@ -38,7 +38,7 @@
  */
 
 (() => {
-  const VERSION = "0.3.1";
+  const VERSION = "0.3.2";
   const DAY_MS = 86400000;
   const SLOW_MS = 5 * 60000;
   const FAST_MS = 30000;
@@ -569,7 +569,7 @@
     .ar .dsc { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
                box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--primary-text-color) 7%, transparent); color: var(--primary-text-color); }
     .ar .dsc ha-icon { --mdc-icon-size: 20px; }
-    .ar .dsc.on { background: rgb(214, 140, 70); box-shadow: none; }
+    .ar .dsc.on { background: var(--expressive-on, rgb(214, 140, 70)); box-shadow: none; }
     .ar .rt { display: grid; justify-items: end; gap: 4px; }
     .pill { font-size: 12px; font-weight: 600; border-radius: 12px; padding: 2px 8px; white-space: nowrap; display: inline-flex; gap: 4px; align-items: center; }
     .pill svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
